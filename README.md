@@ -1,6 +1,6 @@
 # ATmega128 Micromouse
 
-A micromouse built for the Microprocessor 2 course. It explores a maze with the right-hand wall-following rule while building a map, then computes the shortest path on that map and runs it.
+A micromouse built for the Microprocessor 2 course in Korea University Sejong Campus. It explores a maze with the right-hand wall-following rule while building a map, then computes the shortest path on that map and runs it.
 
 <p align="center"><img src="hardware/board_photo.png" alt="Micromouse main board" width="360"></p>
 
