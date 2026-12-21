@@ -2,7 +2,7 @@
 
 마이크로프로세서2 수업에서 만든 마이크로마우스입니다. 우수법으로 미로를 탐색하며 지도를 만들고, 그 지도로 최단 경로를 계산해 다시 주행합니다.
 
-![마이크로마우스 메인보드](hardware/board_photo.png)
+<p align="center"><img src="hardware/board_photo.png" alt="마이크로마우스 메인보드" width="360"></p>
 
 ## 하드웨어
 
