@@ -1,130 +1,130 @@
-# ATmega128 마이크로마우스
+# ATmega128 Micromouse
 
-마이크로프로세서2 수업에서 만든 마이크로마우스입니다. 우수법으로 미로를 탐색하며 지도를 만들고, 그 지도로 최단 경로를 계산해 다시 주행합니다.
+A micromouse built for the Microprocessor 2 course. It explores a maze with the right-hand wall-following rule while building a map, then computes the shortest path on that map and runs it.
 
-<p align="center"><img src="hardware/board_photo.png" alt="마이크로마우스 메인보드" width="360"></p>
+<p align="center"><img src="hardware/board_photo.png" alt="Micromouse main board" width="360"></p>
 
-## 하드웨어
+## Hardware
 
-| 구분 | 내용 |
+| Item | Details |
 |---|---|
-| MCU | ATmega128, 16MHz, AM128-PRO 모듈 |
-| 구동 | 2상 스텝 모터 2개, Nidec KH42HM2-901, 1.8도/step |
-| 모터 드라이버 | SLA7024M 2개, 모터 전원 12V |
-| 전원 | 외부 12VDC, 7805 레귤레이터로 5V 생성 |
-| 벽 센서 | 적외선 발광 EL-1KL2와 수광 ST-1KLA 3쌍, 전방·좌·우. 발광은 ULN2003A로 구동 |
-| 입출력 | 택트 스위치 2개, LED 4개, UART1 9600bps |
-| 바퀴 | 지름 51mm, 바퀴 간격 82mm |
+| MCU | ATmega128 at 16 MHz, AM128-PRO module |
+| Drive | Two 2-phase stepper motors, Nidec KH42HM2-901, 1.8°/step |
+| Motor drivers | Two SLA7024M, 12 V motor supply |
+| Power | External 12 VDC, 5 V from a 7805 regulator |
+| Wall sensors | Three IR pairs for front, left and right: EL-1KL2 emitters and ST-1KLA phototransistors. Emitters are driven through a ULN2003A |
+| I/O | Two tact switches, four LEDs, UART1 at 9600 bps |
+| Wheels | 51 mm diameter, 82 mm track width |
 
-### 회로도
+### Schematic
 
 [hardware/schematic.pdf](hardware/schematic.pdf)
 
-1페이지는 메인보드 MicroMouse_MainBoard V2.00, 2페이지는 센서부입니다. 실제 기판은 V2.01입니다.
+Page 1 is the main board, MicroMouse_MainBoard V2.00. Page 2 is the sensor section. The physical board is V2.01.
 
-### 핀 배치
+### Pin map
 
-펌웨어가 실제로 쓰는 배치입니다. 센서 부분은 회로도와 다릅니다.
+This is the wiring the firmware actually uses. The sensor pins differ from the schematic.
 
-| 기능 | 핀 |
+| Function | Pins |
 |---|---|
-| 왼쪽 모터 A, /A, B, /B | PD4~PD7 |
-| 오른쪽 모터 A, /A, B, /B | PE4~PE7 |
+| Left motor A, /A, B, /B | PD4–PD7 |
+| Right motor A, /A, B, /B | PE4–PE7 |
 | SW1, SW2 | PD0, PD1 |
-| LED1~LED4 | PF4~PF7 |
+| LED1–LED4 | PF4–PF7 |
 | UART1 TX | PD3 |
-| 우측 센서 발광 / 수광 | PB5 / PF0, ADC0 |
-| 전방 센서 발광 / 수광 | PB6 / PF2, ADC2 |
-| 좌측 센서 발광 / 수광 | PB6 / PF1, ADC1 |
+| Right sensor emitter / receiver | PB5 / PF0, ADC0 |
+| Front sensor emitter / receiver | PB6 / PF2, ADC2 |
+| Left sensor emitter / receiver | PB6 / PF1, ADC1 |
 
-회로도에서는 전방 발광이 PB5, 우측 발광이 PB7이고, 전방 수광이 PF0, 우측 수광이 PF2입니다. 이 기판은 PB7 쪽에 문제가 있어서 전방과 좌측 발광 소자를 PB6 하나로 함께 구동하도록 배선을 바꿨고, 그에 맞춰 수광 채널도 위 표처럼 씁니다.
+In the schematic the front emitter is on PB5, the right emitter on PB7, the front receiver on PF0 and the right receiver on PF2. On this board the PB7 side is faulty, so the front and left emitters were rewired to share PB6, and the receiver channels follow the table above.
 
-### 소자 목록
+### Bill of materials
 
-이 마우스를 만드는 데 추가로 쓴 소자입니다. 원본 표는 [hardware/bom.png](hardware/bom.png)에 있습니다.
+Parts added to build this mouse. The original list is in [hardware/bom.png](hardware/bom.png).
 
-| 부품 | 규격 | 수량 | 사용처 | 비고 |
+| Part | Spec | Qty | Used for | Notes |
 |---|---|---:|---|---|
-| 만능기판 | 37×76, 2.54mm | 1 | 만능기판 | |
-| 핀헤더 | 1×6 | 2 | 모터 커넥터 | 1×40 분할 |
-| 핀헤더 | 1×4 | 1 | UART 커넥터 | |
-| 핀헤더 소켓 | 2×16 | 4 | MCU 커넥터 | |
-| 저항 | 1Ω | 4 | 모터 드라이버 | |
-| 저항 | 10Ω | 3 | ULN-센서 | |
-| 저항 | 330Ω | 5 | LED | |
-| 저항 | 510Ω | 2 | 가변저항 앞단 | |
-| 저항 | 1kΩ | 3 | 센서 | |
-| 저항 | 2.2kΩ | 4 | 모터 드라이버 | |
-| 저항 | 10kΩ | 2 | 택트 스위치 | |
-| 저항 | 47kΩ | 15 | 모터 드라이버, 센서 | |
-| 가변저항 | 약 500Ω | 2 | 모터 드라이버 | |
-| 커패시터 | 470pF | 4 | 모터 드라이버 | 471 세라믹 |
-| 커패시터 | 2.2nF | 4 | 모터 드라이버 | 222 세라믹 |
-| 커패시터 | 10nF | 5 | 택트 스위치, 센서 | 103 세라믹 |
-| 커패시터 | 47µF | 4 | 센서, ULN-센서 | 전해 |
-| 커패시터 | 220µF | 1 | 전원부 | 전해 |
-| 커패시터 | 330µF | 3 | 전원부, 모터 드라이버 | 전해 |
-| 모터 드라이버 | SLA7024M | 2 | 모터 드라이버 | |
-| 레귤레이터 | LM7805 + 방열판 | 1 | 전원부 | 7805로 대체 가능 |
-| 달링턴 TR 어레이 | ULN2003A | 1 | ULN | |
-| LED | ø3 | 5 | 인디케이터, 전원부 | |
-| 스위치 | 택트 | 2 | MCU 인터럽트 | |
-| 스위치 | 토글 | 1 | 전원부 | |
-| Molex 소켓 | 2핀, 암 | 1 | 전원부 | |
-| 발광 소자 | EL-1KL2 | 3 | 적외선 센서 | |
-| 수광 소자 | ST-1KLA | 3 | 적외선 센서 | |
+| Perfboard | 37×76, 2.54 mm pitch | 1 | Perfboard | |
+| Pin header | 1×6 | 2 | Motor connectors | Cut from 1×40 |
+| Pin header | 1×4 | 1 | UART connector | |
+| Pin header socket | 2×16 | 4 | MCU connectors | |
+| Resistor | 1 Ω | 4 | Motor drivers | |
+| Resistor | 10 Ω | 3 | ULN to sensors | |
+| Resistor | 330 Ω | 5 | LEDs | |
+| Resistor | 510 Ω | 2 | Series with trimmers | |
+| Resistor | 1 kΩ | 3 | Sensors | |
+| Resistor | 2.2 kΩ | 4 | Motor drivers | |
+| Resistor | 10 kΩ | 2 | Tact switches | |
+| Resistor | 47 kΩ | 15 | Motor drivers, sensors | |
+| Trimmer | ~500 Ω | 2 | Motor drivers | |
+| Capacitor | 470 pF | 4 | Motor drivers | 471 ceramic |
+| Capacitor | 2.2 nF | 4 | Motor drivers | 222 ceramic |
+| Capacitor | 10 nF | 5 | Tact switches, sensors | 103 ceramic |
+| Capacitor | 47 µF | 4 | Sensors, ULN to sensors | Electrolytic |
+| Capacitor | 220 µF | 1 | Power supply | Electrolytic |
+| Capacitor | 330 µF | 3 | Power supply, motor drivers | Electrolytic |
+| Motor driver | SLA7024M | 2 | Motor drivers | |
+| Regulator | LM7805 + heatsink | 1 | Power supply | Any 7805 works |
+| Darlington array | ULN2003A | 1 | ULN | |
+| LED | ø3 mm | 5 | Indicators, power | |
+| Switch | Tact | 2 | MCU interrupts | |
+| Switch | Toggle | 1 | Power supply | |
+| Molex socket | 2-pin, female | 1 | Power supply | |
+| IR emitter | EL-1KL2 | 3 | IR sensors | |
+| Phototransistor | ST-1KLA | 3 | IR sensors | |
 
-### 바디
+### Body
 
-[hardware/body_spec.pptx](hardware/body_spec.pptx)에 치수 도면이 있습니다.
+Dimension drawings are in [hardware/body_spec.pptx](hardware/body_spec.pptx).
 
-| 프레임 | 크기 | 나사 구멍 간격 | 올라가는 보드 |
+| Frame | Size | Screw hole spacing | Mounted board |
 |---|---|---|---|
-| 아랫면 | 72 × 114mm | 50.5 × 75mm | 센서보드 |
-| 윗면 | 70 × 82.5mm | 55 × 72.5mm | 메인보드 |
+| Bottom | 72 × 114 mm | 50.5 × 75 mm | Sensor board |
+| Top | 70 × 82.5 mm | 55 × 72.5 mm | Main board |
 
-## 저장소 구성
+## Repository layout
 
 ```
-hardware/   회로도, 소자 목록, 기판 사진, 바디 도면
-firmware/   Atmel Studio 7 프로젝트 week12
+hardware/   schematic, bill of materials, board photo, body drawings
+firmware/   Atmel Studio 7 project week12
 ```
 
-## 펌웨어
+## Firmware
 
-Atmel Studio 7 프로젝트이며 소스는 [firmware/week12/week12](firmware/week12/week12)에 있습니다.
+An Atmel Studio 7 project. The sources are in [firmware/week12/week12](firmware/week12/week12).
 
-| 파일 | 역할 |
+| File | Role |
 |---|---|
-| `Algorithm.c` | `main()`, 모드 처리, 우수법 탐색, 지도 저장, 최단 경로 계산과 주행 |
-| `StepMotor.c/h` | 스텝 모터 구동, 가감속, 조향 보정, Timer0 1ms 시계 |
-| `Sensor.c/h` | 적외선 센서 읽기, UART1 송신 |
-| `LED.c/h`, `switch.c/h` | LED 출력, 스위치 디바운스 |
+| `Algorithm.c` | `main()`, mode handling, right-hand exploration, map storage, shortest-path planning and run |
+| `StepMotor.c/h` | Stepper drive, acceleration ramps, steering correction, Timer0 1 ms clock |
+| `Sensor.c/h` | IR sensor reading, UART1 transmit |
+| `LED.c/h`, `switch.c/h` | LED output, switch debouncing |
 
-### 모드
+### Modes
 
-SW1로 모드를 바꾸고 SW2로 실행합니다.
+SW1 cycles through the modes and SW2 runs the selected one.
 
-| 모드 | LED | 동작 |
+| Mode | LEDs | Action |
 |---|---|---|
-| 1 | LED1 | 가감속 직진 시험 |
-| 2 | LED2 | 센서값 확인, SW2를 누르고 있는 동안 출력 |
-| 3 | LED3 | 센서 기준값 측정: 전방 벽, 좌측 벽, 우측 벽, 통로 중앙 순서 |
-| 4 | LED4 | 우수법 탐색 주행, 끝나면 지도와 주행 로그를 EEPROM에 저장 |
-| 5 | LED2+LED4 | 저장된 지도, 목표 칸, 주행 로그를 UART로 출력 |
-| 6 | LED1+LED3 | 지도와 주행 로그 초기화 |
-| 7 | LED2+LED3 | 최단 경로 계산 결과 출력 |
-| 8 | LED1+LED4 | 최단 경로 주행 |
+| 1 | LED1 | Acceleration test run in a straight line |
+| 2 | LED2 | Live sensor readout while SW2 is held |
+| 3 | LED3 | Sensor calibration: front wall, left wall, right wall, then corridor center |
+| 4 | LED4 | Right-hand exploration run. Saves the map and run log to EEPROM when it ends |
+| 5 | LED2+LED4 | Print the saved map, goal cell and run log over UART |
+| 6 | LED1+LED3 | Clear the map and run log |
+| 7 | LED2+LED3 | Print the computed shortest path |
+| 8 | LED1+LED4 | Shortest-path run |
 
-주행 전에 모드3으로 기준값을 먼저 측정해야 합니다. 탐색 주행은 버튼을 눌러 멈춘 칸을 목표로 저장하고, 모드8은 출발 칸에서 그 목표까지 최단 경로로 갑니다.
+Run mode 3 before any run. The exploration run stores the cell where it was stopped by a button press as the goal, and mode 8 drives from the start cell to that goal along the shortest path.
 
-### 동작 방식
+### How it works
 
-- **탐색**: 칸마다 전방·좌·우 벽을 판정해 오른쪽, 앞, 왼쪽, 유턴 순서로 진행합니다. 직진은 멈추지 않고 이어서 달리며, 달리는 중에 우측 입구를 감지하면 입구 중앙에서 멈춰 회전합니다.
-- **중앙 보정**: 좌우 벽이 모두 있을 때 중앙 기준값과의 오차에 비례해 두 바퀴 속도를 벌립니다.
-- **지도**: 칸마다 벽 4비트와 방문 표시를 저장합니다. 실제로 건너간 칸 경계는 열림으로 확정해 잘못 읽은 벽이 길을 막지 않게 합니다.
-- **최단 경로**: 목표 칸에서 BFS로 등고선 지도를 만들고, 방문한 칸만으로 경로를 만듭니다. 회전 직전 직진은 거리 대신 실제 입구를 보고 멈춥니다.
+- **Exploration**: At each cell it checks the front, left and right walls and moves in the order right, straight, left, U-turn. Straight segments are driven without stopping. If a right-side opening appears while driving, it stops at the center of that opening and turns.
+- **Centering**: When walls are present on both sides, the two wheel speeds are pulled apart in proportion to the error from the calibrated center values.
+- **Map**: Each cell stores four wall bits and a visited flag. Any cell boundary the mouse actually crossed is locked as open, so a single misread cannot block a path it has already driven.
+- **Shortest path**: A BFS flood fill from the goal cell builds a distance map, and the path uses visited cells only. Before each turn, the straight segment stops at the real opening detected by the side sensor rather than at a computed distance.
 
-### 빌드
+### Build
 
-Atmel Studio 7에서 `firmware/week12/week12.atsln`을 열고 ATmega128 대상으로 빌드한 뒤 ISP로 기록합니다. UART 터미널은 9600bps, 8N1입니다.
+Open `firmware/week12/week12.atsln` in Atmel Studio 7, build for ATmega128 and flash it over ISP. The UART terminal settings are 9600 bps, 8N1.
