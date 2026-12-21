@@ -87,12 +87,12 @@ Dimension drawings are in [hardware/body_spec.pptx](hardware/body_spec.pptx).
 
 ```
 hardware/   schematic, bill of materials, board photo, body drawings
-firmware/   Atmel Studio 7 project week12
+firmware/   Atmel Studio 7 project and sources
 ```
 
 ## Firmware
 
-An Atmel Studio 7 project. The sources are in [firmware/week12/week12](firmware/week12/week12).
+An Atmel Studio 7 project. The sources are in [firmware](firmware).
 
 | File | Role |
 |---|---|
@@ -127,4 +127,4 @@ Run mode 3 before any run. The exploration run stores the cell where it was stop
 
 ### Build
 
-Open `firmware/week12/week12.atsln` in Atmel Studio 7, build for ATmega128 and flash it over ISP. The UART terminal settings are 9600 bps, 8N1.
+Open `firmware/week12.atsln` in Atmel Studio 7, build for ATmega128 and flash it over ISP. The UART terminal settings are 9600 bps, 8N1.
