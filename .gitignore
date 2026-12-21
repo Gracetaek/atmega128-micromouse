@@ -1,0 +1,13 @@
+# Atmel Studio build output and IDE state
+Debug/
+Release/
+.vs/
+*.atsuo
+*.o
+*.d
+*.elf
+*.hex
+*.eep
+*.lss
+*.map
+*.srec
