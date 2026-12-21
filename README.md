@@ -4,6 +4,14 @@ A micromouse built for the Microprocessor 2 course in Korea University Sejong Ca
 
 <p align="center"><img src="hardware/board_photo.png" alt="Micromouse main board" width="360"></p>
 
+### Complex maze exploration
+
+https://github.com/user-attachments/assets/85c6e4f9-8342-4043-be2f-f55f332fde8a
+
+### Exploration and shortest-path run
+
+https://github.com/user-attachments/assets/45144df9-cc6b-4ded-9cc8-d5aba1026ad7
+
 ## Hardware
 
 | Item | Details |
