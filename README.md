@@ -84,17 +84,22 @@ Parts added to build this mouse. The original list is in [hardware/bom.png](hard
 
 ### Body
 
-Dimension drawings are in [hardware/body_spec.pptx](hardware/body_spec.pptx).
+Dimension drawings are in [hardware/body_spec](hardware/body_spec). Units are mm.
 
 | Frame | Size | Screw hole spacing | Mounted board |
 |---|---|---|---|
 | Bottom | 72 × 114 mm | 50.5 × 75 mm | Sensor board |
 | Top | 70 × 82.5 mm | 55 × 72.5 mm | Main board |
 
+<p align="center">
+  <img src="hardware/body_spec/frame_bottom.jpg" alt="Bottom frame drawing" width="420">
+  <img src="hardware/body_spec/frame_top.jpg" alt="Top frame drawing" width="420">
+</p>
+
 ## Repository layout
 
 ```
-hardware/   schematic, bill of materials, board photo, body drawings
+hardware/   schematic, bill of materials, board photo, body frame drawings
 firmware/   Atmel Studio 7 project and sources
 ```
 
